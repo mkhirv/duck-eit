@@ -1,6 +1,6 @@
 '''
 
-    This file contains the algorithm (Theorem 1.1) for the inversion of the perturbation
+    This file contains the algorithm (Theorem 2.1) for the inversion of the perturbation
     expansion coefficients in the Zernike basis:
 
         c_l^{k,m} = ( d_l^{k,m} - sum_{q=0}^{k-1} sum_{s=0}^{k-q} Q_{l,s}^{k,m,q} c_{l+2s}^{q,m} )

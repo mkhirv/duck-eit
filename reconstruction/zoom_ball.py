@@ -16,7 +16,7 @@
            over x_c and rho = r_s + |x_c - x_s| + s^2 (the containment holds for every s)
 
     The amplification factor kappa = max |x - x_c| / rho over the boundary of the model
-    (Remark 1.3) and the gap are printed. The ball is saved to Results/zoom_ball.npz (center, radius), and
+    ((5.4) in the paper) and the gap are printed. The ball is saved to Results/zoom_ball.npz (center, radius), and
     it is read by design_currents.py (stage = 2) and plot_slice.py.
 '''
 import numpy as np

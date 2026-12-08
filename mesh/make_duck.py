@@ -13,7 +13,7 @@
                       mesh is linear (4-node tetrahedra), i.e., a standard FEM mesh
 
     The boundary nodes of both meshes lie on the same smooth surface. Both meshes are
-    normalized with the same mapping as in Remark 1.2: the smallest enclosing ball of (the
+    normalized with the same mapping as in Section 6 of the paper: the smallest enclosing ball of (the
     nodes of) the duck is the unit ball.
 
     This is a one-off preprocessing script, and it requires the following external

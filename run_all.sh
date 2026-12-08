@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Reproduces all figures and numbers of the numerical example (Section 4) of the manuscript.
+# Reproduces all figures and numbers of the numerical example (Section 6) of the manuscript.
 # The figures are copied to manuscript_figures/ with the file names of the manuscript, and the
-# numbers of Sections 4.4-4.6 are written to experiments/numerics_summary.txt.
+# numbers of Sections 6.4-6.6 are written to experiments/numerics_summary.txt.
 set -e
 export MPLBACKEND=Agg
 D=${0:A:h}
 
-# The meshes (Figure 4.1); mesh/make_duck.py (gmsh) is needed only to regenerate the meshes
+# The meshes (Figure 6.1); mesh/make_duck.py (gmsh) is needed only to regenerate the meshes
 cd $D/mesh && python3 plot_meshes.py
 
 # Stage 1 (enclosing ball), the zoom ball, and Stage 2 (zoom ball)
@@ -17,11 +17,11 @@ for s in 1 2; do
     if [ $s = 1 ]; then python3 zoom_ball.py; fi
 done
 
-# The current patterns (Figure 4.2) and the noiseless reconstructions (Figures 4.3 and 4.4)
+# The current patterns (Figure 6.2) and the noiseless reconstructions (Figures 6.3 and 6.4)
 cd $D/reconstruction
 for s in 1 2; do python3 plot_currents.py $s; python3 plot_slice.py $s; done
 
-# Noise propagation, the noisy two-stage reconstruction and the support violation (Sections 4.4-4.6)
+# Noise propagation, the noisy two-stage reconstruction and the support violation (Sections 6.4-6.6)
 cd $D/experiments && python3 stability_experiments.py
 
 # The figures with the file names of the manuscript

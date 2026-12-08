@@ -38,7 +38,7 @@ for i, (name, edges) in enumerate([("duck_fine", 'none'), ("duck_coarse", 'k')])
     mesh = MeshTet.load("{}.vtu".format(name))
     tri, _ = Boundary_triangles(mesh)
 
-    # the mean length of the boundary edges (Figure 4.1)
+    # the mean length of the boundary edges (Figure 6.1)
     p = mesh.p[:, tri]
     print("{}: mean boundary edge length {:.4f}".format(name, np.mean([ np.linalg.norm(p[:, :, i] - p[:, :, (i + 1) % 3], axis=0) for i in range(3) ])))
 

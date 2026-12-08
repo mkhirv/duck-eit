@@ -1,6 +1,6 @@
 '''
 
-    This file contains the universal constants Q_{l,s}^{k,m,q} of Theorem 1.1, i.e.,
+    This file contains the universal constants Q_{l,s}^{k,m,q} of Theorem 2.1, i.e.,
 
         Q = (-1)^{m+1} sqrt(2l + 4q + 4s + 3) (k - s + 1) (k - q - s + 1)_q
             / ( (k + 1) (l + k + 1) (l + k + s + 5/2)_q ) * G(k+1, l+k+1, l+2s; 0, -m, m),

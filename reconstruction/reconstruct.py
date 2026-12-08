@@ -1,7 +1,7 @@
 '''
 
     This file solves the Zernike coefficients of eta_T = eta_0 o T from the measurements
-    ../shared_contents/stage<stage>/measurements.npz with Theorem 1.1, in the
+    ../shared_contents/stage<stage>/measurements.npz with Theorem 2.1, in the
     reconstruction ball B_rho(x_c) of the stage (T(y) = x_c + rho y, the ball is read from
     the experiment_setup.npz that design_currents.py wrote). Everything here is done in the
     model duck (the coarse linear mesh duck_coarse) with standard scikit-fem tools:
@@ -11,7 +11,7 @@
         2. the data d_l^{k,m} = rho^{-3} < V_k, Y_{l+k+1}^m >_{L^2(\\partial \\Omega)} is
            calculated with the embedded patterns Y_{l'}^m = n . grad(h_{l'}^m)(y) / l',
            y = T^{-1}(x), and the exterior normals n of the model, k <= K and l <= L + 2 (K - k)
-        3. the coefficients are solved by the forward substitution of Theorem 1.1, and the
+        3. the coefficients are solved by the forward substitution of Theorem 2.1, and the
            symmetry of a real eta, c_l^{k,-m} = (-1)^m conj(c_l^{k,m}), is enforced
 
     The coefficients are saved as rows (k, l, m, Re c, Im c) to Results/stage<stage>/coefficients.npy

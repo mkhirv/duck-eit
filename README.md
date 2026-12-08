@@ -1,8 +1,11 @@
 # Numerical example: reconstruction of a dome in a rubber duck
 
-This code reproduces the numerical example (Section 4) of the manuscript: the reconstruction of
+This code reproduces the numerical example (Section 6) of the manuscript *An adaptive direct
+reconstruction method for a linearized problem of electrical impedance tomography* (M. Hirvensalo,
+2026), [arXiv:2612.09715](https://arxiv.org/abs/2612.09715). Section, figure, theorem and equation numbers in this repository refer to that
+manuscript. The example is the reconstruction of
 a conductivity perturbation `eta` (a dome-shaped shell in the head of a rubber duck, a
-non-convex Lipschitz domain) with Theorem 1.1, from simulated difference measurements, in two
+non-convex Lipschitz domain) with Theorem 2.1, from simulated difference measurements, in two
 stages:
 
 1. **Stage 1** reconstructs in the enclosing ball (the unit ball, the duck is normalized to
@@ -25,7 +28,7 @@ measurement/        the experiment in the true duck (knows eta): perturbation, r
 reconstruction/     the experiment design and the inversion in the model (knows only data):
                     currents, reconstruction, zoom ball, figures
 experiments/        noise propagation, a noisy two-stage reconstruction, and a violated
-                    support condition (Sections 4.4-4.6)
+                    support condition (Sections 6.4-6.6)
 ```
 
 ## Requirements
@@ -60,17 +63,17 @@ a command line argument, e.g. `python3 measure.py 2`.
 
 | script                                        | output                                                       | manuscript |
 |-----------------------------------------------|--------------------------------------------------------------|------------|
-| `mesh/plot_meshes.py`                         | `duck_meshes.png`, mean boundary edge lengths                | Figure 4.1 |
+| `mesh/plot_meshes.py`                         | `duck_meshes.png`, mean boundary edge lengths                | Figure 6.1 |
 | `reconstruction/design_currents.py <stage>`   | `shared_contents/stage<stage>/experiment_setup.npz`          |            |
 | `measurement/reference_coefficients.py <stage>` | `shared_contents/stage<stage>/C_eta.npy`                   |            |
 | `measurement/measure.py <stage>`              | `shared_contents/stage<stage>/measurements.npz`              |            |
 | `reconstruction/reconstruct.py <stage>`       | `reconstruction/Results/stage<stage>/coefficients.npy`       |            |
-| `reconstruction/zoom_ball.py`                 | `reconstruction/Results/zoom_ball.npz` (after Stage 1)       | Section 4.2 |
-| `reconstruction/plot_currents.py <stage>`     | `reconstruction/Figures/stage<stage>/currents/`              | Figure 4.2 |
-| `reconstruction/plot_slice.py <stage>`        | `reconstruction/Figures/stage<stage>/slice.png`              | Figures 4.3, 4.4 |
-| `experiments/stability_experiments.py`        | `experiments/Figures/`, `experiments/numerics_summary.txt`   | Sections 4.4-4.6, Figures 4.5-4.7 |
+| `reconstruction/zoom_ball.py`                 | `reconstruction/Results/zoom_ball.npz` (after Stage 1)       | Section 6.2 |
+| `reconstruction/plot_currents.py <stage>`     | `reconstruction/Figures/stage<stage>/currents/`              | Figure 6.2 |
+| `reconstruction/plot_slice.py <stage>`        | `reconstruction/Figures/stage<stage>/slice.png`              | Figures 6.3, 6.4 |
+| `experiments/stability_experiments.py`        | `experiments/Figures/`, `experiments/numerics_summary.txt`   | Sections 6.4-6.6, Figures 6.5-6.7 |
 
-The numbers reported in Section 4 are printed by `zoom_ball.py` (the zoom ball and its
+The numbers reported in Section 6 are printed by `zoom_ball.py` (the zoom ball and its
 amplification factor), `measure.py` (the degrees of freedom and the electrodes) and
 `plot_meshes.py`, and written to `experiments/numerics_summary.txt` (the errors of both stages,
 the noise propagation, the cut-offs of the noisy reconstruction and the support violation).
@@ -93,3 +96,20 @@ the noise propagation, the cut-offs of the noisy reconstruction and the support 
 ## License
 
 The code is released under the MIT License, see `LICENSE`.
+
+## Citation
+
+If you use this code, please cite
+
+```bibtex
+@misc{Hirvensalo2026,
+  author        = {Markus Hirvensalo},
+  title         = {An adaptive direct reconstruction method for a linearized problem of
+                   electrical impedance tomography},
+  year          = {2026},
+  eprint        = {2612.09715},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.NA},
+  doi           = {10.48550/arXiv.2612.09715}
+}
+```

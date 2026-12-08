@@ -1,6 +1,6 @@
 '''
 
-    This file runs the experiments of Sections 4.4-4.6 on top of the existing noiseless
+    This file runs the experiments of Sections 6.4-6.6 on top of the existing noiseless
     two-stage example (the noiseless measurements of shared_contents/stage1 and stage2 and the
     zoom ball of reconstruction/Results/zoom_ball.npz are only read, never changed).
 
@@ -13,24 +13,24 @@
 
     where v_k is the (zero mean) voltage change of the normalized Stage 1 current k. By
     linearity, the normalized measurements are the existing ones divided by || p_{k+1} ||, and
-    the data (1.8) are recovered by multiplying with || p_{k+1} ||, so the noise in the voltages
+    the data (2.8) are recovered by multiplying with || p_{k+1} ||, so the noise in the voltages
     of the data is sigma || p_{k+1} || z.
 
-        A. noise propagation (Section 4.4): the noise alone is run through the data and the
+        A. noise propagation (Section 6.4): the noise alone is run through the data and the
            recursion (30 realizations, cf. the propagation identity) in the enclosing and the
            zoom ball, the linearity is checked, and the cut-off indicator (the smallest l at
            which the propagated noise at the level sqrt(2) delta exceeds the noiseless
            coefficients; the factor sqrt(2) accounts for the linearization and modeling errors,
            which are about of the size delta) is drawn in the figure
-        D. a noisy two-stage reconstruction (Section 4.5): Stage 1 from noisy data, the cut-offs
+        D. a noisy two-stage reconstruction (Section 6.5): Stage 1 from noisy data, the cut-offs
            from the data alone (the largest l at which the RMS of the noisy coefficients is at least
            snr times the propagated noise at the level sqrt(2) delta), the zoom ball fitted to
            the noisy Stage 1 reconstruction, new currents and a new FE measurement in it, noise
            propagation in it, and Stage 2 from noisy data with the same rule for the cut-offs
-        B. support violation (Section 4.6): the zoom ball is shrunk around its center until the
+        B. support violation (Section 6.6): the zoom ball is shrunk around its center until the
            fraction cut_fraction of || eta ||_{L^1} lies outside, its data come from the Stage 2
-           measurements by Remark 1.2, and the reconstruction without a correction is compared
-           with the reconstruction where the exact e_out (3.6) is subtracted from the data
+           measurements by Remark 2.2, and the reconstruction without a correction is compared
+           with the reconstruction where the exact e_out (5.7) is subtracted from the data
 
     The outputs are written to this directory: Figures/noise_propagation, noisy_two_stage and
     support_violation (.png, .pdf), and numerics_summary.txt. This file runs
@@ -74,7 +74,7 @@ seed  = 2026
 delta = 1e-3                        # the noise level of A and D
 snr   = 2.0                         # D: the signal-to-noise factor of the cut-off rule
 
-cuts   = {1: [20, 18, 14, 8, 4], 2: [10, 10, 8, 6, 4]}    # the cut-offs l_k of Section 4
+cuts   = {1: [20, 18, 14, 8, 4], 2: [10, 10, 8, 6, 4]}    # the cut-offs l_k of Sections 6.2 and 6.3
 l_zoom = [12, 8, 4]                 # the zoom fit of zoom_ball.py: the cut-offs, the
 tau    = 0.5                        # superlevel and the safety margin
 mu     = 0.5
@@ -124,7 +124,7 @@ def Zoom_fit(c, setup, m, l_cut):
 
 
 
-# The largest relative distance kappa (3.4) of the boundary of the model
+# The largest relative distance kappa (5.4) of the boundary of the model
 # ---------------------------------------------------------------------------------------
 def Kappa(m, center, radius):
 
@@ -254,7 +254,7 @@ def Print(*lines):
 
 
 # The model, the constants Q, the true duck (eta and its outline), and the two stages of
-# Section 4: the ball, the measured voltage change, the true and the noiseless coefficients
+# Section 6: the ball, the measured voltage change, the true and the noiseless coefficients
 # ---------------------------------------------------------------------------------------
 m = MeshTet.load("../mesh/duck_coarse.vtu")
 Q = Load_Q("../util/Q_table.npz")
@@ -313,7 +313,7 @@ z = np.random.default_rng(seed).standard_normal( (R, K + 1, E) )
 
 Noise_rms = lambda bnd, norms: RMS( Solve(Data(Left(sigma_1 * norms[None, :, None] * z, bnd), bnd, K, L), Q, K, L) )
 
-Print("A. Noise propagation (Section 4.4)", "----------------------------------",
+Print("A. Noise propagation (Section 6.4)", "----------------------------------",
       "{} realizations (seed {}), K = {}, L = {}".format(R, seed, K, L))
 
 for s, name in [(1, "enclosing ball"), (2, "zoom ball")]:
@@ -332,7 +332,7 @@ for s, name in [(1, "enclosing ball"), (2, "zoom ball")]:
     st["indicator"] = [ next(( l for l in range(L + 1) if np.sqrt(2) * delta * st["rms_noise"][k, l] > st["size"][k, l] ), L + 1) for k in range(K + 1) ]
 
     # the noise level equivalent to the linearization and modeling errors: the noiseless error
-    # over the propagated noise of delta = 1, median over l <= l_k of Section 4
+    # over the propagated noise of delta = 1, median over l <= l_k of Sections 6.2 and 6.3
     err0 = RMS({ key: st["c0"][key] - st["ref"][key] for key in st["c0"] })
     st["delta_eq"] = [ np.median( err0[k, : cuts[s][k] + 1] / st["rms_noise"][k, : cuts[s][k] + 1] ) for k in range(K + 1) ]
 
@@ -340,7 +340,7 @@ for s, name in [(1, "enclosing ball"), (2, "zoom ball")]:
           "  linearity: max |c(noisy) - c(noiseless) - A(e_noise)| / max |A(e_noise)| = {:.1e}".format(diff),
           "  equivalent noise level of the noiseless errors (median over l <= l_k): " + "  ".join("k={}: {:.1e}".format(k, e) for k, e in enumerate(st["delta_eq"])),
           "  growth of the noise per l (5 <= l <= {}): ".format(L) + "  ".join("k={}: {:.2f}".format(k, r) for k, r in enumerate(rates)) + "  (kappa = {:.2f})".format(st["kappa"]),
-          "  indicator (sqrt(2) delta): {}   cut-offs of Section 4: {}".format(st["indicator"], cuts[s]),
+          "  indicator (sqrt(2) delta): {}   cut-offs of Section 6.{}: {}".format(st["indicator"], s + 1, cuts[s]),
           "  RMS noise at delta (rows k, columns l = 0..{}):".format(L))
     for k in range(K + 1):
         Print("    k = {}: ".format(k) + " ".join("{:.1e}".format(delta * e) for e in st["rms_noise"][k]))
@@ -356,7 +356,7 @@ Print("  at l = 10, k = 0: zoom / enclosing = {:.0f}".format(stage[2]["rms_noise
 
 
 # A. The figure: log10 of the RMS coefficient error for delta on the grid k x l, for both balls
-# with one color scale; the cut-offs of Section 4 (solid) and the indicator (dashed) are drawn
+# with one color scale; the cut-offs of Sections 6.2 and 6.3 (solid) and the indicator (dashed) are drawn
 # as staircases between the coefficients that are kept and those that are not
 # ---------------------------------------------------------------------------------------
 def Staircase(ax, l_cut, style):
@@ -424,16 +424,16 @@ cut2 = Cutoffs(RMS(c2), np.sqrt(2) * delta * rms_noise_n)
 ref_n = Moments(x_eta, eta_dx, center_n, rho_n, K, L)
 c2_clean = { key: v[0] for key, v in Solve(Data(Left(W2_clean[None], bnd_n), bnd_n, K, L), Q, K, L).items() }
 
-Print("D. Noisy two-stage reconstruction (Section 4.5)", "-----------------------------------------------",
+Print("D. Noisy two-stage reconstruction (Section 6.5)", "-----------------------------------------------",
       "delta = {:g}, cut-off rule: largest l with RMS(noisy coefficients) >= {:g} x RMS(propagated noise at sqrt(2) delta)".format(delta, snr),
-      "Stage 1: data-driven cut-offs {} (Section 4.2: {}; indicator {})".format(cut1, cuts[1], st1["indicator"]),
+      "Stage 1: data-driven cut-offs {} (Section 6.2: {}; indicator {})".format(cut1, cuts[1], st1["indicator"]),
       "         zoom fit with the cut-offs {}: center {}, rho = {:.4f}, kappa = {:.3f}  (noiseless: center {}, rho = {:.4f})".format(
           l_fit, np.round(center_n, 3), rho_n, Kappa(m, center_n, rho_n), np.round(stage[2]["center"], 3), stage[2]["radius"]),
-      "Stage 2: data-driven cut-offs {} (Section 4.3: {})".format(cut2, cuts[2]))
+      "Stage 2: data-driven cut-offs {} (Section 6.3: {})".format(cut2, cuts[2]))
 
-for name, c, ref, cut in [("Stage 1 noisy", c1, st1["ref"], cut1), ("Stage 1 noiseless (Section 4.2 cut-offs)", st1["c0"], st1["ref"], cuts[1]),
+for name, c, ref, cut in [("Stage 1 noisy", c1, st1["ref"], cut1), ("Stage 1 noiseless (Section 6.2 cut-offs)", st1["c0"], st1["ref"], cuts[1]),
                           ("Stage 2 noisy", c2, ref_n, cut2), ("Stage 2 noiseless, same ball and cut-offs", c2_clean, ref_n, cut2),
-                          ("Stage 2 noiseless (Section 4.3)", stage[2]["c0"], stage[2]["ref"], cuts[2])]:
+                          ("Stage 2 noiseless (Section 6.3)", stage[2]["c0"], stage[2]["ref"], cuts[2])]:
     Print("  {:>42}: ".format(name) + "  ".join("k={}: {:6.1f}".format(k, 100 * Rel_error(c, ref, k, max(cut[k], 0))) for k in range(K + 1))
           + "   corr.: " + "  ".join("{:6.1f}".format(100 * Rel_error(c, ref, k, max(cut[k], 0), amplitude=True)) for k in range(K + 1)))
 
@@ -464,7 +464,7 @@ plt.close(fig)
 
 
 # B. Support violation: the cut ball (the center of the zoom ball), its data from the Stage 2
-# measurements by Remark 1.2, and the reconstruction without and with the exact e_out
+# measurements by Remark 2.2, and the reconstruction without and with the exact e_out
 # ---------------------------------------------------------------------------------------
 center_2, rho_2 = stage[2]["center"], stage[2]["radius"]
 dist = np.linalg.norm(x_eta - center_2[:, None], axis=0)
@@ -487,7 +487,7 @@ e_exact = E_out(x_eta[:, dist > rho_B], eta_dx[dist > rho_B], center_2, rho_B, K
 c_none  = { key: v[0] for key, v in Solve(d_B, Q, K, L_B).items() }
 c_exact = { key: v[0] for key, v in Solve({ key: v - e_exact[key] for key, v in d_B.items() }, Q, K, L_B).items() }
 
-Print("B. Support violation (Section 4.6)", "----------------------------------",
+Print("B. Support violation (Section 6.6)", "----------------------------------",
       "cut ball: center of the zoom ball, rho = {:.4f} (zoom ball {:.4f}), kappa = {:.3f}".format(rho_B, rho_2, Kappa(m, center_2, rho_B)),
       "|| eta ||_L1(Omega \\ B) / || eta ||_L1(Omega) = {:.4f}".format(Outside(rho_B)))
 

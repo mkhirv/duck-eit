@@ -1,20 +1,20 @@
 '''
 
-    This file contains the tools for the stability experiments of Section 3: the data and the
+    This file contains the tools for the stability experiments of Sections 6.4-6.6: the data and the
     recursion of reconstruct.py for many voltage sets at once, the error measures of the
-    paper, and the integrals of the error term e_out (3.6).
+    paper, and the integrals of the error term e_out (5.7).
 
         Boundary   : the boundary quadrature of the model and the points mapped to the ball
         Left       : the voltages at the electrodes -> P1 on the boundary, zero mean, the
                      factor rho^{-3} (as in reconstruct.py)
         Data       : the data rho^{-3} < V_k, Y_{l+k+1}^m > for every voltage set at once
-        Solve      : the recursion (Theorem 1.1) and the conjugate symmetry, for arrays of data
+        Solve      : the recursion (Theorem 2.1) and the conjugate symmetry, for arrays of data
         E_out      : e_out = - rho^{-3} int eta grad(U_{k+1}^0) . conj(grad(U_{l+k+1}^m)) dx over
                      the given quadrature points (outside the ball)
         Moments    : the Zernike coefficients of eta_T from quadrature points (as in
                      reference_coefficients.py)
         Rel_error  : the relative error of the coefficients of a level k with l <= l_max,
-                     optionally after fitting a common amplitude factor (as in Section 4)
+                     optionally after fitting a common amplitude factor (as in Section 6.2)
 
     Every dictionary of coefficients or data is {(k, l, m): value}, where the value may be an
     array over the voltage sets (realizations). The data, the recursion and the symmetry are

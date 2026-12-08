@@ -14,6 +14,7 @@ reconstruction/Results/
 reconstruction/Figures/
 experiments/Figures/
 manuscript_figures/
+tex-files/
 
 # text outputs
 experiments/numerics_summary.txt
